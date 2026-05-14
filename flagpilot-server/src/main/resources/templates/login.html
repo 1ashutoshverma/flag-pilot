@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlagPilot Login</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+<div class="bg-white p-8 rounded-xl shadow-md w-full max-w-md">
+
+  <h1 class="text-3xl font-bold text-center mb-6">
+    FlagPilot
+  </h1>
+
+  <form action="/login" method="post" class="space-y-4">
+
+    <div>
+      <label class="block mb-1 text-sm font-medium">
+        Email
+      </label>
+
+      <input
+              type="email"
+              name="email"
+              class="w-full border rounded-lg px-3 py-2"
+              placeholder="Enter email"
+              required
+      >
+    </div>
+
+    <div>
+      <label class="block mb-1 text-sm font-medium">
+        Password
+      </label>
+
+      <input
+              type="password"
+              name="password"
+              class="w-full border rounded-lg px-3 py-2"
+              placeholder="Enter password"
+              required
+      >
+    </div>
+
+    <div
+            th:if="${error}"
+            class="text-red-500 text-sm"
+            th:text="${error}">
+    </div>
+
+    <button
+            type="submit"
+            class="w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800">
+      Login
+    </button>
+
+  </form>
+
+</div>
+
+</body>
+
+</html>

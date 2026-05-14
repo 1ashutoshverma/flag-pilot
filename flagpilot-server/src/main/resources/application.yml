@@ -1,0 +1,49 @@
+# =========================================
+# SECRET SOURCE
+# =========================================
+
+secrets:
+  source: ${CLOUD_PROVIDER:env}
+
+  file:
+    prefix: local-dev
+
+    aws: aws-secretsmanager:${secrets.file.prefix}/flagpilot/properties
+
+    env:
+
+# =========================================
+# AWS
+# =========================================
+
+aws:
+  region: ap-south-1
+
+# =========================================
+# CONFIGS & SECRETS
+# =========================================
+
+spring:
+  application:
+    name: flagpilot-server
+
+  config:
+    import: ${secrets.file.${secrets.source}}
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+  session:
+    store-type: jdbc
+
+    jdbc:
+      initialize-schema: always
+
