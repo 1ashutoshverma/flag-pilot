@@ -47,3 +47,5 @@ spring:
     jdbc:
       initialize-schema: always
 
+  flyway:
+    baseline-on-migrate: true

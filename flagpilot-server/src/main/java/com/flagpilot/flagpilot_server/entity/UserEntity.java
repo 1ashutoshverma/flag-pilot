@@ -3,10 +3,9 @@ package com.flagpilot.flagpilot_server.entity;
 import com.flagpilot.flagpilot_server.utils.enums.UserRoles;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
+import org.hibernate.annotations.GenericGenerator;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
@@ -21,7 +20,12 @@ import java.time.LocalDateTime;
 public class UserEntity {
 
     @Id
-    private Long id;
+    @GenericGenerator(
+            name = "user_id",
+            strategy = "com.flagpilot.flagpilot_server.utils.UniqueIdGenerator"
+    )
+    @GeneratedValue(generator = "user_id")
+    private String id;
 
     @NotBlank(message = "Name cannot be blank")
     private String name;
@@ -30,16 +34,16 @@ public class UserEntity {
     @Column(unique = true)
     private String email;
 
-    @NotBlank(message = "Role cannot be blank")
+    @NotNull(message = "Role cannot be blank")
     @Enumerated(EnumType.STRING)
     private UserRoles role;
 
     @NotBlank(message = "Password cannot be blank")
     private String password;
 
-    private boolean isActive;
+    private boolean isActive = true;
 
-    private boolean isDeleted;
+    private boolean isDeleted = false;
 
     @CreatedDate
     @Column(updatable = false)
