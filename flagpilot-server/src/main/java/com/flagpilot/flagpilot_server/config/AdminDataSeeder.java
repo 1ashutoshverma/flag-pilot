@@ -26,12 +26,11 @@ public class AdminDataSeeder implements CommandLineRunner {
     @Override
     public void run(String... args){
         log.info("Admin data seeder started");
-        if(userRepository.findByEmail("admin@flagpilot.com").isPresent()){
+        if(userRepository.findByUsername("admin").isPresent()){
             return;
         }
         UserEntity user = new UserEntity();
-        user.setName("Admin");
-        user.setEmail("admin@flagpilot.com");
+        user.setUsername("admin");
         user.setPassword(passwordEncoder.encode("admin"));
         user.setRole(UserRoles.ADMIN);
         userRepository.save(user);

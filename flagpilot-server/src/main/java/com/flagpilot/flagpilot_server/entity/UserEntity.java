@@ -1,5 +1,6 @@
 package com.flagpilot.flagpilot_server.entity;
 
+import com.flagpilot.flagpilot_server.utils.enums.Permission;
 import com.flagpilot.flagpilot_server.utils.enums.UserRoles;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -8,11 +9,13 @@ import lombok.*;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users")
+@EntityListeners(AuditingEntityListener.class)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -27,12 +30,8 @@ public class UserEntity {
     @GeneratedValue(generator = "user_id")
     private String id;
 
-    @NotBlank(message = "Name cannot be blank")
-    private String name;
-
-    @NotBlank(message = "Email cannot be blank")
     @Column(unique = true)
-    private String email;
+    private String username;
 
     @NotNull(message = "Role cannot be blank")
     @Enumerated(EnumType.STRING)
@@ -44,6 +43,15 @@ public class UserEntity {
     private boolean isActive = true;
 
     private boolean isDeleted = false;
+
+    private boolean isPasswordChangeRequired = true;
+
+    private int failedLoginAttempts = 0;
+
+    private LocalDateTime lockedUntil;
+
+    @Enumerated(EnumType.STRING)
+    private Permission permission = Permission.NONE;
 
     @CreatedDate
     @Column(updatable = false)

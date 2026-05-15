@@ -13,10 +13,10 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 public class SecurityConfig {
 
-    private ApiKeyFilter apiKeyFilter;
+    private final ApiKeyFilter apiKeyFilter;
 
     public SecurityConfig(ApiKeyFilter apiKeyFilter){
-        this.apiKeyFilter = apiKeyFilter;
+    this.apiKeyFilter = apiKeyFilter;
     }
 
     @Bean
@@ -41,12 +41,24 @@ public class SecurityConfig {
 
                         .requestMatchers(
                                 "/login",
+                                "/change-password",
+                                "/error/403",
                                 "/public/**"
                         ).permitAll()
 
                         .requestMatchers(
-                                "/api/admin/**"
+                                "/api/internal/**"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                "/admin/**",
+                                "/admin/api/**"
                         ).hasRole("ADMIN")
+
+                        .requestMatchers(
+                                "/dashboard",
+                                "/flags"
+                        ).authenticated()
 
                         .requestMatchers(
                                 "/api/**"
@@ -56,7 +68,16 @@ public class SecurityConfig {
                         .denyAll()
                 )
 
-                .formLogin(form -> form.disable());
+                .formLogin(form -> form.disable())
+
+                .exceptionHandling(ex -> ex
+                        .authenticationEntryPoint((request, response, authException) -> {
+                            response.sendRedirect("/login");
+                        })
+                        .accessDeniedHandler((request, response, accessDeniedException) -> {
+                            response.sendRedirect("/error/403");
+                        })
+                );
 
         return http.build();
     }
